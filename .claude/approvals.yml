@@ -1,13 +1,13 @@
-# Isolated demonstration repository only; preserve human review for configuration and existing GitHub safeguards.
+# Isolated demonstration repository only. Automatic approval is limited to the two demo Python files.
 version: 1
 mode: enforce
 rules:
-  - purpose: "For routine demo changes, allow Claude approval when Code Review passes. Otherwise require human review."
-    paths: ["**"]
+  - purpose: "Allow Claude approval only for the two demo Python files when Code Review passes."
+    paths: ["average.py", "smoke_test.py"]
     verdict: { claude: comments, seats: 2 }
     override:
       - { if: "claude/code_review = pass", verdict: { claude: approves, seats: 1 } }
-  - purpose: "Changes to approval configuration remain human-reviewed."
-    paths: ["**/.claude/**"]
+  - purpose: "Every other change, including GitHub workflows, CODEOWNERS and Claude policy, remains human-reviewed."
+    paths: ["**", "!average.py", "!smoke_test.py"]
     nested: inherit
     verdict: { claude: comments, seats: 2 }
