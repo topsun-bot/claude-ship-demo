@@ -1,13 +1,13 @@
-# Test-only observation; no automatic merge or enforcement.
+# Isolated demonstration repository only; preserve human review for configuration and existing GitHub safeguards.
 version: 1
-mode: observe
+mode: enforce
 rules:
-  - purpose: "For routine demo changes, simulate Claude approval when Code Review passes. Otherwise report that human review is needed."
+  - purpose: "For routine demo changes, allow Claude approval when Code Review passes. Otherwise require human review."
     paths: ["**"]
     verdict: { claude: comments, seats: 2 }
     override:
       - { if: "claude/code_review = pass", verdict: { claude: approves, seats: 1 } }
-  - purpose: "Changes to the Claude approval configuration remain human-reviewed."
+  - purpose: "Changes to approval configuration remain human-reviewed."
     paths: ["**/.claude/**"]
     nested: inherit
     verdict: { claude: comments, seats: 2 }
