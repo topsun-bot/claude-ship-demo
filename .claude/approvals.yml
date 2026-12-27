@@ -1,6 +1,12 @@
 version: 1
 mode: observe
 rules:
-  - purpose: "A demo change needs a second human reviewer. Claude reports findings only."
+  - purpose: "For routine demo changes, simulate Claude approval when Code Review passes. Otherwise report that human review is needed."
     paths: ["**"]
+    verdict: { claude: comments, seats: 2 }
+    override:
+      - { if: "claude/code_review = pass", verdict: { claude: approves, seats: 1 } }
+  - purpose: "Changes to the Claude approval configuration remain human-reviewed."
+    paths: ["**/.claude/**"]
+    nested: inherit
     verdict: { claude: comments, seats: 2 }
