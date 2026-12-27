@@ -1,0 +1,6 @@
+version: 1
+mode: observe
+rules:
+  - purpose: "A demo change needs a second human reviewer. Claude reports findings only."
+    paths: ["**"]
+    verdict: { claude: comments, seats: 2 }
