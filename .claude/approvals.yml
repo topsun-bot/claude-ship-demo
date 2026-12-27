@@ -1,3 +1,4 @@
+# Test-only observation; no automatic merge or enforcement.
 version: 1
 mode: observe
 rules:
